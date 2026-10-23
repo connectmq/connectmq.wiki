@@ -6,7 +6,7 @@ Get a private MQTT broker and connect your first device in about five minutes.
 
 ## 1. Create a free account
 
-Sign up at **[app.connectmq.com/signup](https://app.connectmq.com/signup?utm_source=github&utm_medium=wiki&utm_campaign=github-wiki&utm_content=getting-started)**. The **Serverless (Free)** plan needs no credit card and includes 25 concurrent connections, 256 KB messages and 100,000 session minutes per month (see [[Plans and Limits]]).
+Sign up at **[app.connectmq.com/signup](https://app.connectmq.com/signup?utm_source=github&utm_medium=wiki&utm_campaign=github-wiki&utm_content=getting-started)**. The **Free** plan needs no credit card and includes 5 concurrent connections, 256 KB messages and 10,000 session minutes in total (see [[Plans and Limits]]).
 
 ## 2. Create a broker
 

@@ -21,7 +21,7 @@ Your broker host and credentials are shown in the dashboard. The WebSocket path 
 ## Supported MQTT features
 
 - Publish / subscribe with `+` (single level) and `#` (multi level) wildcards
-- QoS 0 and QoS 1 (QoS 2 and shared subscriptions on Serverless (Paid) and above — see [[Plans and Limits]])
+- QoS 0, 1 and 2 on every plan; shared subscriptions on Basic and Scale (see [[Plans and Limits]])
 - Retained messages for last-known state
 - Last Will and Testament for presence detection
 - Persistent sessions for clients that reconnect

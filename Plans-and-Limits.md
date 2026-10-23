@@ -4,24 +4,31 @@ Every plan uses standard MQTT 3.1.1 and MQTT 5, so you never change your code wh
 
 ## Compare plans
 
-| | **Serverless (Free)** | **Serverless (Paid)** | **Dedicated** | **BYOC** |
-| --- | --- | --- | --- | --- |
-| Price | Free, no credit card | from $19 / month, pay as you go | from $149 / month | from $399 / month |
-| Infrastructure | Shared cluster | Shared, auto-scaling cluster | Dedicated cluster | Your own cloud account (AWS, Azure, Hetzner) |
-| Concurrent connections | 25 | 1,000 | Unlimited | Unlimited |
-| Max message size | 256 KB | 1 MB | 20 MB | 20 MB |
-| Monthly session minutes | 100,000 | 1,000,000 | Unlimited | Unlimited |
-| MQTT 3.1.1 / 5, WebSocket, TLS | ✅ | ✅ | ✅ | ✅ |
-| Username / password auth | ✅ | ✅ | ✅ | ✅ |
-| Per-topic access control | ✅ | ✅ | ✅ | ✅ |
-| Dashboard and topic monitor | ✅ | ✅ | ✅ | ✅ |
-| Rules, alerts and notifications | ✅ | ✅ | ✅ | ✅ |
-| ISA-95 workspace | ✅ | ✅ | ✅ | ✅ |
-| Digital Twin | ✅ | ✅ | ✅ | ✅ |
-| Simulator | — | — | ✅ | ✅ |
-| Dedicated support | — | — | ✅ | ✅ |
+| | **Free** | **Basic** | **Scale** |
+| --- | --- | --- | --- |
+| Price | $0, no credit card | $39 / month | $199 / month |
+| Session minutes | 10,000 in total (one-time) | 1,000,000 / month | 10,000,000 / month |
+| Concurrent connections | 5 | 100 | 1,000 |
+| Max message size | 256 KB | 256 KB | 1 MB |
+| New connections per second | 5 | 10 | 50 |
+| Messages per second per client | 20 | 50 | 100 |
+| Subscriptions per client | 20 | 50 | 100 |
+| Retained messages | 100 | 1,000 | 10,000 |
+| Max session expiry | 1 hour | 2 hours | 24 hours |
+| MQTT 3.1.1 / 5, WebSocket, TLS | ✅ | ✅ | ✅ |
+| QoS 0, 1 and 2 | ✅ | ✅ | ✅ |
+| Username / password auth | ✅ | ✅ | ✅ |
+| Wildcard subscriptions | ✅ | ✅ | ✅ |
+| Shared subscriptions | — | ✅ | ✅ |
+| Per-topic access control | — | ✅ | ✅ |
+| Dashboard and topic monitor | ✅ | ✅ | ✅ |
+| Rules, alerts and notifications | ✅ | ✅ | ✅ |
+| ISA-95 workspace | ✅ | ✅ | ✅ |
+| Digital Twin | ✅ | ✅ | ✅ |
 
-Serverless (Paid) adds **QoS 2** and **shared subscriptions**. An **Enterprise / Self-Managed** option (on-premises, enterprise SLA support, custom integrations) is available with custom pricing. Prices are in USD, excluding applicable taxes.
+The **Free** plan is a one-time allowance for new accounts: its 10,000 session minutes do not renew. When they are used up, move to Basic or Scale to keep your broker running. **Basic** and **Scale** are billed monthly; you can cancel anytime, and there is a 30-day money-back guarantee. You can upgrade or downgrade from the dashboard at any time. Upgrades are charged right away, prorated to the rest of the period; downgrades take effect at the end of the paid period. Prices are in USD, excluding VAT and other applicable taxes.
+
+Need higher limits? [Contact us](mailto:support@connectmq.com) for custom plans.
 
 Current prices and details: **[connectmq.com/pricing](https://connectmq.com/pricing/?utm_source=github&utm_medium=wiki&utm_campaign=github-wiki&utm_content=plans)**
 
@@ -29,7 +36,7 @@ Current prices and details: **[connectmq.com/pricing](https://connectmq.com/pric
 
 - **Concurrent connections** — clients connected at the same time, across all of your credentials. Browser tabs of the dashboard count too.
 - **Max message size** — the largest MQTT packet a client may publish.
-- **Session minutes** — the sum of the connected time of all your clients in a month. One client connected for a full month uses about 43,200 minutes.
+- **Session minutes** — the sum of the connected time of all your clients. Basic and Scale get a new allowance every month; the Free plan's allowance is one-time. One client connected for a full month uses about 43,200 minutes.
 
 ## When you reach a limit
 

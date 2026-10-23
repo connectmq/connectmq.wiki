@@ -21,7 +21,7 @@ This wiki is the developer documentation for ConnectMQ: how to connect, how to s
 | 🏭 **[[Topic Design and ISA-95]]** | Naming topics so your data stays organised as your fleet grows |
 | 📊 **[Dashboard, Rules and Alerts](Dashboard-Rules-and-Alerts)** | Live topic monitor, threshold rules, alert log and notifications |
 | 🧊 **[[Digital Twin]]** | Bind machines in a 3D scene to their MQTT topics |
-| 💳 **[[Plans and Limits]]** | Free, Paid, Dedicated and BYOC plans and what each one includes |
+| 💳 **[[Plans and Limits]]** | Free, Basic and Scale plans and what each one includes |
 | 🧩 **[[Code Samples and Tutorials]]** | Ready-to-run code in 12 languages and 58 complete tutorials |
 | 🛠️ **[[Troubleshooting]]** | Connection errors, MQTT reason codes and how to fix them |
 | ❓ **[[FAQ]]** | Short answers to common questions |
@@ -29,10 +29,10 @@ This wiki is the developer documentation for ConnectMQ: how to connect, how to s
 ## ConnectMQ at a glance
 
 - ☁️ **Fully managed** — no servers to install, patch, scale or monitor
-- 🔐 **Private by default** — each customer gets an isolated broker; TLS, username/password and per-topic access control are included in every plan
+- 🔐 **Private by default** — each customer gets an isolated broker; TLS and username/password are included in every plan, per-topic access control in Basic and Scale
 - 🔌 **Standard MQTT** — MQTT 3.1.1 and MQTT 5 over TCP, TLS, WebSocket and secure WebSocket; any MQTT client library works, no SDK required
 - 📊 **Built-in tools** — live dashboard, ISA-95 topic workspace, rules and alerts, 3D digital twin
-- 💸 **Start free** — the Serverless (Free) plan needs no credit card
+- 💸 **Start free** — the Free plan needs no credit card
 
 ## Quick links
 

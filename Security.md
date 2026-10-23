@@ -1,6 +1,6 @@
 # Security
 
-Encryption, authentication, access control and isolation are part of every ConnectMQ broker — on every plan, including Serverless (Free). These are the layers you would otherwise have to build into a self-hosted broker yourself.
+Encryption, authentication and isolation are part of every ConnectMQ broker — on every plan, including Free. Per-topic access control is included in Basic and Scale. These are the layers you would otherwise have to build into a self-hosted broker yourself.
 
 ## Encryption in transit
 
@@ -33,7 +33,6 @@ Design your topic tree so that permissions follow it — for example one branch 
 
 - Each customer gets a **private broker instance**.
 - Unlike public test brokers, **no other tenant can subscribe to your topics** or publish into them.
-- Dedicated and BYOC plans run on an isolated cluster or in your own cloud account (see [[Plans and Limits]]).
 
 ## Security checklist
 
