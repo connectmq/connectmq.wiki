@@ -19,7 +19,7 @@ This wiki is the developer documentation for ConnectMQ: how to connect, how to s
 | 🔌 **[[Connecting Clients]]** | Endpoints, ports, TLS, WebSockets, client IDs, MQTT 3.1.1 and 5 features |
 | 🔐 **[[Security]]** | TLS, per-device credentials, per-topic access control, isolation |
 | 🏭 **[[Topic Design and ISA-95]]** | Naming topics so your data stays organised as your fleet grows |
-| 📊 **[Dashboard, Rules and Alerts](Dashboard-Rules-and-Alerts)** | Live topic monitor, threshold rules, alert log and notifications |
+| 📊 **[Dashboard, Rules and Alerts](Dashboard-Rules-and-Alerts)** | Live topic monitor, broker-side threshold and anomaly rules, e-mail and webhook alerts |
 | 🧊 **[[Digital Twin]]** | Bind machines in a 3D scene to their MQTT topics |
 | 💳 **[[Plans and Limits]]** | Free, Basic and Scale plans and what each one includes |
 | 🧩 **[[Code Samples and Tutorials]]** | Ready-to-run code in 12 languages and 58 complete tutorials |

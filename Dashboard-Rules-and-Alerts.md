@@ -1,6 +1,6 @@
 # Dashboard, Rules and Alerts
 
-Every ConnectMQ workspace includes a live dashboard, an ISA-95 topic tree, a topic monitor and threshold-based alerts — so you can watch, inspect and test your MQTT data without extra tools.
+Every ConnectMQ workspace includes a live dashboard, an ISA-95 topic tree, a topic monitor and broker-side alerts with e-mail and webhook notifications — so you can watch, inspect and test your MQTT data without extra tools.
 
 ## Live dashboard
 
@@ -23,17 +23,29 @@ Open any topic to see:
 
 <p align="center"><a href="https://connectmq.com/rules-alerts/?utm_source=github&utm_medium=wiki&utm_campaign=github-wiki&utm_content=rules"><img src="https://raw.githubusercontent.com/connectmq/connectmq/main/assets/rules.png" alt="ConnectMQ alert rules" width="820"></a></p>
 
-A rule watches one topic and fires when its condition on payload fields is true:
+Rules are **evaluated on your broker, 24/7** — alerts fire even when no browser is open. A rule watches a topic (wildcards such as `sensors/+/temp` or `acme/#` are allowed) and fires when its condition is met:
 
 | Part | Example |
 | --- | --- |
-| Topic | `acme/izmir/paint/line1/robot-3/telemetry` |
+| Topic | `acme/izmir/paint/line1/+/telemetry` |
 | Condition | `{temp} > 70` |
-| Message template | `Alert: robot-3 temperature reached {temp}°C` |
+| Message template | `Alert: {temp}°C on {topic}` |
+| Cooldown | 5 minutes |
 
-- Conditions use **fields of the JSON payload** in `{braces}`, e.g. `{temp} > 70 AND {rpm} < 1000`.
+- **Threshold rules** use **fields of the JSON payload** in `{braces}`, e.g. `{temp} > 70 AND {rpm} < 1000`, with arithmetic such as `{power} / {voltage} > 10`.
+- **Anomaly rules** (Basic and Scale) learn the normal range of a field and fire when a value deviates from it — no fixed threshold needed.
 - The message template fills in live values from the payload.
+- A **cooldown** stops the same rule from firing again too soon.
 - Rules can be enabled, edited and deleted per topic.
+
+## Notification channels
+
+Send alerts outside the dashboard:
+
+- **E-mail** — to any address, after the recipient confirms a verification e-mail. Every alert e-mail has an unsubscribe link.
+- **Webhooks** — an HTTPS `POST` with a JSON body, signed with HMAC-SHA256 in the `X-ConnectMQ-Signature` header so you can verify it came from ConnectMQ. Failed deliveries are retried.
+
+One rule can notify several e-mail recipients and webhooks at the same time. The number of rules, recipients and webhooks depends on your plan — see [[Plans and Limits]].
 
 ## Alerts
 
@@ -41,6 +53,7 @@ A rule watches one topic and fires when its condition on payload fields is true:
 
 - Every triggered rule lands in an **audit log** with the topic, device, time and the **exact payload** that caused it.
 - **Unread, read and archived** views.
-- **Browser notifications** as alerts happen.
+- **Browser notifications** while the dashboard is open.
+- **Forward** any alert to an e-mail recipient or webhook by hand.
 
 More: [Dashboard & monitoring](https://connectmq.com/monitoring/?utm_source=github&utm_medium=wiki&utm_campaign=github-wiki&utm_content=dashboard) · [Rules & alerts](https://connectmq.com/rules-alerts/?utm_source=github&utm_medium=wiki&utm_campaign=github-wiki&utm_content=rules)

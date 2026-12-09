@@ -9,7 +9,7 @@ Every plan uses standard MQTT 3.1.1 and MQTT 5, so you never change your code wh
 | Price | $0, no credit card | $39 / month | $199 / month |
 | Session minutes | 10,000 in total (one-time) | 1,000,000 / month | 10,000,000 / month |
 | Concurrent connections | 5 | 100 | 1,000 |
-| Max message size | 256 KB | 256 KB | 1 MB |
+| Max message size | 256 KB | 256 KB | 256 KB |
 | New connections per second | 5 | 10 | 50 |
 | Messages per second per client | 20 | 50 | 100 |
 | Subscriptions per client | 20 | 50 | 100 |
@@ -22,7 +22,10 @@ Every plan uses standard MQTT 3.1.1 and MQTT 5, so you never change your code wh
 | Shared subscriptions | — | ✅ | ✅ |
 | Per-topic access control | — | ✅ | ✅ |
 | Dashboard and topic monitor | ✅ | ✅ | ✅ |
-| Rules, alerts and notifications | ✅ | ✅ | ✅ |
+| Alert rules (evaluated on the broker, 24/7) | 5 | 50 | Unlimited |
+| Real-time anomaly detection | — | ✅ | ✅ |
+| Alert e-mail recipients | 1 | 10 | Unlimited |
+| Alert webhooks | 1 | 5 | Unlimited |
 | ISA-95 workspace | ✅ | ✅ | ✅ |
 | Digital Twin | ✅ | ✅ | ✅ |
 
