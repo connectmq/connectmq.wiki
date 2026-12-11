@@ -90,6 +90,15 @@ Tools that change something are marked as such, so agents ask before using them.
 - *"Wait for alerts on `acme/#` and tell me what caused each one."*
 - *"Send `{"action":"stop"}` to `acme/line1/press-08/cmd` and check that the press reports stopped."*
 - *"Create an alert rule for `{temperature} > 80` on `factory/+/temperature`."*
+- *"Send every alert and every device disconnect to `https://example.com/hooks/connectmq`."*
+
+## Good to know
+
+- **Fast commands.** `publish_message` reuses one connection to your broker (client ID `<credential client ID>_api`), so after the first call a command reaches the broker in about 0.1 s. `read_messages` uses `<credential client ID>_api-r1`.
+- **A clean device list.** `list_clients` and `get_clients_summary` show only your devices. The API's own connections and console tabs are hidden unless the agent sets `includeApi` or `includeConsole`.
+- **New alert rules take about 30 seconds** to start working on the broker. An agent that creates a rule and then tests it should wait that long first.
+- **Alert messages** fill `{field}` placeholders from the JSON payload, e.g. `{deviceId} is at {temperature} °C`.
+- **Webhooks** deliver `alert.raised`, `client.connected` and `client.disconnected` events, signed with HMAC-SHA256, to your own HTTPS endpoint. See [[Public API]].
 
 ## Safety
 

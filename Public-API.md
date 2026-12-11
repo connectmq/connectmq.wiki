@@ -58,7 +58,7 @@ for m in r["messages"]:
 | --- | --- | --- |
 | Account & usage | `GET /me` · `GET /usage` | [Account](https://docs.connectmq.com/api/account) |
 | Brokers & credentials | `GET /brokers` · `GET /brokers/{id}` · `POST /brokers/{id}/credentials` · `GET …/credentials/{cid}/password` · `DELETE …/credentials/{cid}` | [Brokers](https://docs.connectmq.com/api/brokers) |
-| Clients (devices) | `GET /clients` · `GET /clients/summary` · `GET /clients/{clientId}` · `GET /clients/{clientId}/history` | [Clients](https://docs.connectmq.com/api/clients) |
+| Clients (devices) | `GET /clients` (`?state=online`, `?includeApi=true`) · `GET /clients/summary` · `GET /clients/{clientId}` · `GET /clients/{clientId}/history` | [Clients](https://docs.connectmq.com/api/clients) |
 | Topics | `GET /topics` · `GET /topics/detail` · `POST /topics` · `POST /topics/delete` · `PUT /topics/twin` | [Topics](https://docs.connectmq.com/api/topics) |
 | Messages (MQTT) | `POST /messages/publish` · `POST /messages/read` · `GET /messages/stream` (SSE) | [Messages](https://docs.connectmq.com/api/messages) |
 | Access control | `GET /acl` · `PUT /acl/settings` · `POST/PUT/DELETE /acl/rules` · `PUT /acl/rules/order` · `POST /acl/check` | [ACL](https://docs.connectmq.com/api/acl) |
@@ -66,9 +66,39 @@ for m in r["messages"]:
 | Notification channels | `GET/POST/PUT/DELETE /notification-channels` · secret · test | [Channels](https://docs.connectmq.com/api/notification-channels) |
 | Webhooks | `GET/POST/PUT/DELETE /webhooks` · secret · test | [Webhooks](https://docs.connectmq.com/api/webhooks) |
 
+## How messages reach your broker
+
+The API connects to your broker as an MQTT 5 client over TLS, with one of your workspace's credentials. Your ACL rules and plan limits apply as they do for any device.
+
+| Call | Client ID | Connection |
+| --- | --- | --- |
+| `POST /messages/publish` | `<credential client ID>_api` | One shared connection per credential, reused for every publish. It closes after a minute without use. After the first call a publish takes about 0.1 s. |
+| `POST /messages/read`, `GET /messages/stream` | `<credential client ID>_api-r1` (`-r2`, `-r3`… while several run at once) | One connection per call. The numbers are reused. |
+
+These connections are not devices, so `GET /clients` and `GET /clients/summary` leave them out, like the console's own browser tabs. Add `includeApi=true` (or `includeConsole=true`) to see them. `remainingConnections` in the summary still counts them, because they use your plan's connection limit while they are open.
+
+## Alerts
+
+- Rules run on your broker. A new or changed rule takes effect **within about 30 seconds**, so wait that long before you send a test message.
+- Conditions and message templates use fields of the JSON payload in braces, e.g. `{temperature} > 80` and `"{deviceId} is at {temperature} °C"`. The topic is not a template field; each alert carries it in its `topic` field.
+- The cooldown allows at most one alert per topic in its window; later matches are counted in `suppressedCount`.
+- `GET /alerts/wait?afterSeq=…` long-polls: it returns as soon as a newer alert is raised.
+
 ## Webhooks
 
-Webhook deliveries are signed: check the `X-ConnectMQ-Signature: t=<unix time>,v1=<hex>` header, where `v1` is HMAC-SHA256 of `"<t>.<raw body>"` with your webhook secret. See [Webhooks](https://docs.connectmq.com/api/webhooks) for event types and sample verification code.
+There are two kinds:
+
+| | Notification channel | Event webhook |
+| --- | --- | --- |
+| Endpoints | `/notification-channels` | `/webhooks` |
+| Receives | Alerts of the rules the channel is linked to | `alert.raised`, `client.connected`, `client.disconnected` for the whole workspace |
+
+- Both POST JSON to a public `https://` URL and are signed: check `X-ConnectMQ-Signature: t=<unix time>,v1=<hex>`, where `v1` is HMAC-SHA256 of `"<t>.<raw body>"` with the secret. The secret is shown once and can be regenerated; the old one stops working at once.
+- Both also send `X-ConnectMQ-Event` (the event type) and `X-ConnectMQ-Delivery` (a stable id, so you can drop repeats).
+- `client.*` events are sent for devices only, not for console tabs or the API's own connections.
+- `POST …/test` sends a signed test request and reports the HTTP status.
+
+See [Webhooks](https://docs.connectmq.com/api/webhooks) and [Notification channels](https://docs.connectmq.com/api/notification-channels) for payloads and sample verification code.
 
 ## Limits and errors
 
