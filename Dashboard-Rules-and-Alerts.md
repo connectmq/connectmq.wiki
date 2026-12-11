@@ -29,7 +29,7 @@ Rules are **evaluated on your broker, 24/7** — alerts fire even when no browse
 | --- | --- |
 | Topic | `acme/izmir/paint/line1/+/telemetry` |
 | Condition | `{temp} > 70` |
-| Message template | `Alert: {temp}°C on {topic}` |
+| Message template | `Alert: {temp}°C on {deviceId}` |
 | Cooldown | 5 minutes |
 
 - **Threshold rules** use **fields of the JSON payload** in `{braces}`, e.g. `{temp} > 70 AND {rpm} < 1000`, with arithmetic such as `{power} / {voltage} > 10`.
