@@ -15,6 +15,10 @@
 - [[Digital Twin]]
 - [[Plans and Limits]]
 
+**AI & API**
+- [[AI Agents and MCP]]
+- [[Public API]]
+
 **Code**
 - [[Code Samples and Tutorials]]
 - [mqtt-code-samples ↗](https://github.com/connectmq/mqtt-code-samples)

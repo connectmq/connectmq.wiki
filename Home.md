@@ -22,6 +22,8 @@ This wiki is the developer documentation for ConnectMQ: how to connect, how to s
 | 📊 **[Dashboard, Rules and Alerts](Dashboard-Rules-and-Alerts)** | Live topic monitor, broker-side threshold and anomaly rules, e-mail and webhook alerts |
 | 🧊 **[[Digital Twin]]** | Bind machines in a 3D scene to their MQTT topics |
 | 💳 **[[Plans and Limits]]** | Free, Basic and Scale plans and what each one includes |
+| 🤖 **[[AI Agents and MCP]]** | Connect ChatGPT, Claude, Gemini, Cursor and other agents to your devices through the ConnectMQ MCP server |
+| 🧾 **[[Public API]]** | Automate ConnectMQ from your own code with the REST API and an API key |
 | 🧩 **[[Code Samples and Tutorials]]** | Ready-to-run code in 12 languages and 58 complete tutorials |
 | 🛠️ **[[Troubleshooting]]** | Connection errors, MQTT reason codes and how to fix them |
 | ❓ **[[FAQ]]** | Short answers to common questions |
@@ -31,6 +33,7 @@ This wiki is the developer documentation for ConnectMQ: how to connect, how to s
 - ☁️ **Fully managed** — no servers to install, patch, scale or monitor
 - 🔐 **Private by default** — each customer gets an isolated broker; TLS and username/password are included in every plan, per-topic access control in Basic and Scale
 - 🔌 **Standard MQTT** — MQTT 3.1.1 and MQTT 5 over TCP, TLS, WebSocket and secure WebSocket; any MQTT client library works, no SDK required
+- 🤖 **AI agents & API** — agents read your devices and send them commands via MCP; your code does the same via the REST API
 - 📊 **Built-in tools** — live dashboard, ISA-95 topic workspace, rules and alerts, 3D digital twin
 - 💸 **Start free** — the Free plan needs no credit card
 
