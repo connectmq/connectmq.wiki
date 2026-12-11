@@ -36,7 +36,7 @@ Rules are **evaluated on your broker, 24/7** — alerts fire even when no browse
 - **Anomaly rules** (Basic and Scale) learn the normal range of a field and fire when a value deviates from it — no fixed threshold needed.
 - The message template fills in live values from the payload.
 - A **cooldown** stops the same rule from firing again too soon.
-- Rules can be enabled, edited and deleted per topic.
+- Rules can be enabled, edited and deleted per topic. New and changed rules take effect within about 30 seconds.
 
 ## Notification channels
 
