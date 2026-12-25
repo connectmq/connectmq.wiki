@@ -67,7 +67,7 @@ claude mcp add --transport http connectmq https://mcp.connectmq.com/mcp \
 
 [ChatGPT](https://docs.connectmq.com/agentic-ai/agents/chatgpt) · [Claude](https://docs.connectmq.com/agentic-ai/agents/claude) · [Gemini](https://docs.connectmq.com/agentic-ai/agents/gemini) · [Claude Code](https://docs.connectmq.com/agentic-ai/agents/claude-code) · [Cursor](https://docs.connectmq.com/agentic-ai/agents/cursor) · [Codex](https://docs.connectmq.com/agentic-ai/agents/codex) · [Grok Bot](https://docs.connectmq.com/agentic-ai/agents/grok-bot) · [Grok Build](https://docs.connectmq.com/agentic-ai/agents/grok-build) · [DeepSeek](https://docs.connectmq.com/agentic-ai/agents/deepseek) · [Perplexity Computer](https://docs.connectmq.com/agentic-ai/agents/perplexity-computer) · [Manus](https://docs.connectmq.com/agentic-ai/agents/manus) · [Claude Cowork](https://docs.connectmq.com/agentic-ai/agents/claude-cowork) · [OpenClaw](https://docs.connectmq.com/agentic-ai/agents/openclaw) · [Kimi K3](https://docs.connectmq.com/agentic-ai/agents/kimi-k3) · [OpenAI dots](https://docs.connectmq.com/agentic-ai/agents/openai-dots) · [Claude Duet](https://docs.connectmq.com/agentic-ai/agents/claude-duet) · [Muse](https://docs.connectmq.com/agentic-ai/agents/muse) · [Hermes Agent](https://docs.connectmq.com/agentic-ai/agents/hermes-agent) · [Cue](https://docs.connectmq.com/agentic-ai/agents/cue) · [Paperclip](https://docs.connectmq.com/agentic-ai/agents/paperclip) · [nanoclaw](https://docs.connectmq.com/agentic-ai/agents/nanoclaw) · [Rakazo](https://docs.connectmq.com/agentic-ai/agents/rakazo) · [Any MCP client](https://docs.connectmq.com/agentic-ai/agents/mcp-server) · [AI Agents CLI](https://docs.connectmq.com/agentic-ai/agents/ai-agents-cli)
 
-## 3. What agents can do (62 tools)
+## 3. What agents can do (63 tools)
 
 | Area | Tools |
 | --- | --- |
@@ -78,7 +78,7 @@ claude mcp add --transport http connectmq https://mcp.connectmq.com/mcp \
 | Topics | `list_topics`, `get_topic`, `create_topic`, `delete_topics`, `update_digital_twin` |
 | Messages | `publish_message`, `read_messages` |
 | Access control | `get_acl`, `update_acl_settings`, `create_acl_rule`, `update_acl_rule`, `delete_acl_rule`, `reorder_acl_rules`, `check_acl` |
-| Alert rules | `list_alert_rules`, `create_alert_rule`, `update_alert_rule`, `delete_alert_rule`, `check_alert_condition` |
+| Alert rules | `list_alert_rules`, `create_alert_rule`, `update_alert_rule`, `delete_alert_rule`, `check_alert_condition`, `get_alert_rule_tuning` |
 | Alerts | `list_alerts`, `wait_for_alerts`, `set_alert_status`, `assign_alert`, `get_alert_context`, `resolve_alert` |
 | Topic insights | `get_topic_insights`, `create_suggested_alert_rule`, `dismiss_alert_suggestion` |
 | Notification channels | `list_notification_channels`, `create_webhook_channel`, `update_notification_channel`, `delete_notification_channel`, `test_notification_channel`, `regenerate_channel_secret` |
@@ -105,12 +105,17 @@ So an agent can tell whether a value is unusual, explain an alert, or propose ru
 3. The agent proposes the next step (check the device, assign the alert to someone, loosen a rule that keeps raising false alarms) and acts only once the user agrees. A key's [approval policy](https://docs.connectmq.com/agentic-ai/approvals) can also require a person to approve each change.
 4. `resolve_alert` records the outcome (`resolved`, `false_positive`, `expected` or `needs_action`) with a note. People see it on the alert in the console, marked with 🤖.
 
+### Thresholds learned from false alarms
+
+Those outcomes feed back into the rules. When a threshold rule has raised at least 3 false alarms in the last 30 days (and they are at least half of its alerts marked real or false), ConnectMQ works out a new threshold that would not have raised them while every real alarm still fires, for example `{temperature} > 8` → `{temperature} > 10`. Agents get it with `get_alert_rule_tuning` and as the first suggested step in `get_alert_context`; the console shows it on the rule with a **Review** button. The rule only changes when a person agrees: agents propose it and apply it with `update_alert_rule`, under the key's approval policy. See [Thresholds learned from false alarms](https://docs.connectmq.com/console/alerts#thresholds-learned-from-false-alarms).
+
 ## Example prompts
 
 - *"Which devices went offline in the last hour?"*
 - *"Show me the latest temperature on every machine in line 1."*
 - *"Wait for alerts on `acme/#` and tell me what caused each one."*
 - *"Investigate the latest alert, tell me whether the value is really unusual, and record the outcome."*
+- *"Which alert rules keep raising false alarms? Suggest better thresholds."*
 - *"Which fields on line 1 have no alert rule yet? Create the suggested ones for the temperatures."*
 - *"Send `{"action":"stop"}` to `acme/line1/press-08/cmd` and check that the press reports stopped."*
 - *"Create an alert rule for `{temperature} > 80` on `factory/+/temperature`."*

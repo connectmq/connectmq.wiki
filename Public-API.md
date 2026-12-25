@@ -63,7 +63,7 @@ for m in r["messages"]:
 | Topic insights | `GET /topics/insights` · `POST /topics/insights/apply` · `POST /topics/insights/dismiss` | [Topic insights](https://docs.connectmq.com/api/insights) |
 | Messages (MQTT) | `POST /messages/publish` · `POST /messages/read` · `GET /messages/stream` (SSE) | [Messages](https://docs.connectmq.com/api/messages) |
 | Access control | `GET /acl` · `PUT /acl/settings` · `POST/PUT/DELETE /acl/rules` · `PUT /acl/rules/order` · `POST /acl/check` | [ACL](https://docs.connectmq.com/api/acl) |
-| Alerts | `GET/POST/PUT/DELETE /alert-rules` · `GET /alerts` · `GET /alerts/wait` · `PUT /alerts/status` · `PUT /alerts/{id}/assignee` · `GET /alerts/{id}/context` · `PUT /alerts/{id}/resolution` | [Alerts](https://docs.connectmq.com/api/alerts) |
+| Alerts | `GET/POST/PUT/DELETE /alert-rules` · `GET /alert-rules/tuning` · `GET /alerts` · `GET /alerts/wait` · `PUT /alerts/status` · `PUT /alerts/{id}/assignee` · `GET /alerts/{id}/context` · `PUT /alerts/{id}/resolution` | [Alerts](https://docs.connectmq.com/api/alerts) |
 | Notification channels | `GET/POST/PUT/DELETE /notification-channels` · secret · test | [Channels](https://docs.connectmq.com/api/notification-channels) |
 | Webhooks | `GET/POST/PUT/DELETE /webhooks` · secret · test | [Webhooks](https://docs.connectmq.com/api/webhooks) |
 
@@ -86,6 +86,7 @@ These connections are not devices, so `GET /clients` and `GET /clients/summary` 
 - `GET /alerts/wait?afterSeq=…` long-polls: it returns as soon as a newer alert is raised.
 - `GET /alerts/{id}/context` returns what you need to investigate an alert: its rule, each value against the field's usual range (`assessment`: within, above or below the usual range), the rule's alerts in the last 24 hours and its outcomes in the last 30 days, the topic's latest messages and suggested next steps.
 - `PUT /alerts/{id}/resolution` records the outcome, `resolved`, `false_positive`, `expected` or `needs_action`, with a note. Any write key can do it; the console shows it on the alert.
+- `GET /alert-rules/tuning` returns better thresholds for threshold rules that keep raising false alarms, learned from those outcomes over the last 30 days: the new `conditions` (e.g. `{temperature} > 10`) would not have raised the false alarms, and every alert resolved as real would still fire. Apply one with `PUT /alert-rules/{id}`; the rule then drops out of the list. Only single comparisons such as `{field} > X` are tuned.
 
 ## Topic insights
 
