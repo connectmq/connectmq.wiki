@@ -7,7 +7,7 @@ A private, managed MQTT broker with a live dashboard, rules, alerts and a 3D dig
 You don't install, configure, patch or monitor a server. ConnectMQ handles installation, upgrades and daily operations.
 
 ### Can I start for free?
-Yes. The **Free** plan needs no credit card: 5 concurrent connections, 256 KB messages and 10,000 session minutes in total. When you need more, Basic ($39/month) and Scale ($199/month) renew their minutes every month. See [[Plans and Limits]].
+Yes. The **Free** plan needs no credit card: 5 concurrent connections, 256 KB messages, 10,000 session minutes and 100 MB of traffic in total, plus 14-day topic insights and alert suggestions for up to 10 fields. When you need more, Basic ($39/month) and Scale ($199/month) renew their minutes every month. See [[Plans and Limits]].
 
 ### Is my broker shared with other customers?
 No. Each customer gets a private broker instance — no other tenant can subscribe to or publish into your topics. Only the [[Free Public MQTT Broker]] is shared.
