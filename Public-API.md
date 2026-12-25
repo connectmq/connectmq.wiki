@@ -60,9 +60,10 @@ for m in r["messages"]:
 | Brokers & credentials | `GET /brokers` · `GET /brokers/{id}` · `POST /brokers/{id}/credentials` · `GET …/credentials/{cid}/password` · `DELETE …/credentials/{cid}` | [Brokers](https://docs.connectmq.com/api/brokers) |
 | Clients (devices) | `GET /clients` (`?state=online`, `?includeApi=true`) · `GET /clients/summary` · `GET /clients/{clientId}` · `GET /clients/{clientId}/history` | [Clients](https://docs.connectmq.com/api/clients) |
 | Topics | `GET /topics` · `GET /topics/detail` · `POST /topics` · `POST /topics/delete` · `PUT /topics/twin` | [Topics](https://docs.connectmq.com/api/topics) |
+| Topic insights | `GET /topics/insights` · `POST /topics/insights/apply` · `POST /topics/insights/dismiss` | [Topic insights](https://docs.connectmq.com/api/insights) |
 | Messages (MQTT) | `POST /messages/publish` · `POST /messages/read` · `GET /messages/stream` (SSE) | [Messages](https://docs.connectmq.com/api/messages) |
 | Access control | `GET /acl` · `PUT /acl/settings` · `POST/PUT/DELETE /acl/rules` · `PUT /acl/rules/order` · `POST /acl/check` | [ACL](https://docs.connectmq.com/api/acl) |
-| Alerts | `GET/POST/PUT/DELETE /alert-rules` · `GET /alerts` · `GET /alerts/wait` · `PUT /alerts/status` | [Alerts](https://docs.connectmq.com/api/alerts) |
+| Alerts | `GET/POST/PUT/DELETE /alert-rules` · `GET /alerts` · `GET /alerts/wait` · `PUT /alerts/status` · `PUT /alerts/{id}/assignee` · `GET /alerts/{id}/context` · `PUT /alerts/{id}/resolution` | [Alerts](https://docs.connectmq.com/api/alerts) |
 | Notification channels | `GET/POST/PUT/DELETE /notification-channels` · secret · test | [Channels](https://docs.connectmq.com/api/notification-channels) |
 | Webhooks | `GET/POST/PUT/DELETE /webhooks` · secret · test | [Webhooks](https://docs.connectmq.com/api/webhooks) |
 
@@ -83,6 +84,14 @@ These connections are not devices, so `GET /clients` and `GET /clients/summary` 
 - Conditions and message templates use fields of the JSON payload in braces, e.g. `{temperature} > 80` and `"{deviceId} is at {temperature} °C"`. The topic is not a template field; each alert carries it in its `topic` field.
 - The cooldown allows at most one alert per topic in its window; later matches are counted in `suppressedCount`.
 - `GET /alerts/wait?afterSeq=…` long-polls: it returns as soon as a newer alert is raised.
+- `GET /alerts/{id}/context` returns what you need to investigate an alert: its rule, each value against the field's usual range (`assessment`: within, above or below the usual range), the rule's alerts in the last 24 hours and its outcomes in the last 30 days, the topic's latest messages and suggested next steps.
+- `PUT /alerts/{id}/resolution` records the outcome, `resolved`, `false_positive`, `expected` or `needs_action`, with a note. Any write key can do it; the console shows it on the alert.
+
+## Topic insights
+
+- `GET /topics/insights` returns, per topic and numeric field, the usual range of the last 14 days, the latest 15 minutes, one row per day, the long-term normal (`longTerm`, from daily summaries kept for 12 months) and the suggested alert rule (`suggestedRule`). Filter with `topic`, `field` and `suggestionsOnly=true`.
+- `POST /topics/insights/apply` creates the suggested rule of one field (owner or admin; counts towards the plan's rule limit). `POST /topics/insights/dismiss` hides the suggestion for the whole workspace, or shows it again with `"restore": true`.
+- Every plan has it; the Free plan covers up to 10 fields.
 
 ## Webhooks
 

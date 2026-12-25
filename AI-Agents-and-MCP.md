@@ -67,27 +67,51 @@ claude mcp add --transport http connectmq https://mcp.connectmq.com/mcp \
 
 [ChatGPT](https://docs.connectmq.com/agentic-ai/agents/chatgpt) · [Claude](https://docs.connectmq.com/agentic-ai/agents/claude) · [Gemini](https://docs.connectmq.com/agentic-ai/agents/gemini) · [Claude Code](https://docs.connectmq.com/agentic-ai/agents/claude-code) · [Cursor](https://docs.connectmq.com/agentic-ai/agents/cursor) · [Codex](https://docs.connectmq.com/agentic-ai/agents/codex) · [Grok Bot](https://docs.connectmq.com/agentic-ai/agents/grok-bot) · [Grok Build](https://docs.connectmq.com/agentic-ai/agents/grok-build) · [DeepSeek](https://docs.connectmq.com/agentic-ai/agents/deepseek) · [Perplexity Computer](https://docs.connectmq.com/agentic-ai/agents/perplexity-computer) · [Manus](https://docs.connectmq.com/agentic-ai/agents/manus) · [Claude Cowork](https://docs.connectmq.com/agentic-ai/agents/claude-cowork) · [OpenClaw](https://docs.connectmq.com/agentic-ai/agents/openclaw) · [Kimi K3](https://docs.connectmq.com/agentic-ai/agents/kimi-k3) · [OpenAI dots](https://docs.connectmq.com/agentic-ai/agents/openai-dots) · [Claude Duet](https://docs.connectmq.com/agentic-ai/agents/claude-duet) · [Muse](https://docs.connectmq.com/agentic-ai/agents/muse) · [Hermes Agent](https://docs.connectmq.com/agentic-ai/agents/hermes-agent) · [Cue](https://docs.connectmq.com/agentic-ai/agents/cue) · [Paperclip](https://docs.connectmq.com/agentic-ai/agents/paperclip) · [nanoclaw](https://docs.connectmq.com/agentic-ai/agents/nanoclaw) · [Rakazo](https://docs.connectmq.com/agentic-ai/agents/rakazo) · [Any MCP client](https://docs.connectmq.com/agentic-ai/agents/mcp-server) · [AI Agents CLI](https://docs.connectmq.com/agentic-ai/agents/ai-agents-cli)
 
-## 3. What agents can do (44 tools)
+## 3. What agents can do (62 tools)
 
 | Area | Tools |
 | --- | --- |
 | Account | `get_account`, `get_usage`, `list_brokers` |
 | Credentials | `create_credential`, `reveal_credential_password`, `delete_credential` |
+| Client certificates (mTLS) | `list_client_certificates`, `register_client_certificate`, `revoke_client_certificate`, `set_client_certificate_required` |
 | Devices | `list_clients`, `get_clients_summary`, `get_client`, `get_client_history` |
 | Topics | `list_topics`, `get_topic`, `create_topic`, `delete_topics`, `update_digital_twin` |
 | Messages | `publish_message`, `read_messages` |
 | Access control | `get_acl`, `update_acl_settings`, `create_acl_rule`, `update_acl_rule`, `delete_acl_rule`, `reorder_acl_rules`, `check_acl` |
-| Alerts | `list_alert_rules`, `create_alert_rule`, `update_alert_rule`, `delete_alert_rule`, `check_alert_condition`, `list_alerts`, `wait_for_alerts`, `set_alert_status` |
+| Alert rules | `list_alert_rules`, `create_alert_rule`, `update_alert_rule`, `delete_alert_rule`, `check_alert_condition` |
+| Alerts | `list_alerts`, `wait_for_alerts`, `set_alert_status`, `assign_alert`, `get_alert_context`, `resolve_alert` |
+| Topic insights | `get_topic_insights`, `create_suggested_alert_rule`, `dismiss_alert_suggestion` |
 | Notification channels | `list_notification_channels`, `create_webhook_channel`, `update_notification_channel`, `delete_notification_channel`, `test_notification_channel`, `regenerate_channel_secret` |
 | Webhooks | `list_webhooks`, `create_webhook`, `update_webhook`, `delete_webhook`, `test_webhook`, `regenerate_webhook_secret` |
+| Approvals | `list_approvals`, `get_approval`, `wait_for_approval` |
+| Audit log & team (read-only) | `list_audit_log`, `list_team_members`, `list_team_groups`, `list_invitations` |
 
 Tools that change something are marked as such, so agents ask before using them.
+
+### What is normal for each device
+
+ConnectMQ summarizes every numeric payload field every 15 minutes and keeps 14 days of these summaries, plus one row per field and day for 12 months. `get_topic_insights` gives an agent, per topic and field:
+
+- the usual range of the last 14 days (for example *temperature 2–6 °C*) and the latest 15 minutes,
+- the long-term normal once the device has been sending for longer,
+- the alert rule ConnectMQ suggests just outside the usual range, and which rules already watch the field.
+
+So an agent can tell whether a value is unusual, explain an alert, or propose rules. `create_suggested_alert_rule` creates a suggestion as the console's one tap does; `dismiss_alert_suggestion` hides it for the whole workspace ("Not now"). On the Free plan this covers up to 10 fields. See [Topic insights](https://docs.connectmq.com/console/topic-insights) and the [Topic insights API](https://docs.connectmq.com/api/insights).
+
+### Handling an alert, with a person in charge
+
+1. `wait_for_alerts` returns the alert as soon as it is raised.
+2. `get_alert_context` gives everything needed to investigate it in one call: the rule, each value against its usual range, how often the rule fired in the last 24 hours and how its alerts were resolved in the last 30 days, the topic's latest messages, and suggested next steps with the tool to call.
+3. The agent proposes the next step (check the device, assign the alert to someone, loosen a rule that keeps raising false alarms) and acts only once the user agrees. A key's [approval policy](https://docs.connectmq.com/agentic-ai/approvals) can also require a person to approve each change.
+4. `resolve_alert` records the outcome (`resolved`, `false_positive`, `expected` or `needs_action`) with a note. People see it on the alert in the console, marked with 🤖.
 
 ## Example prompts
 
 - *"Which devices went offline in the last hour?"*
 - *"Show me the latest temperature on every machine in line 1."*
 - *"Wait for alerts on `acme/#` and tell me what caused each one."*
+- *"Investigate the latest alert, tell me whether the value is really unusual, and record the outcome."*
+- *"Which fields on line 1 have no alert rule yet? Create the suggested ones for the temperatures."*
 - *"Send `{"action":"stop"}` to `acme/line1/press-08/cmd` and check that the press reports stopped."*
 - *"Create an alert rule for `{temperature} > 80` on `factory/+/temperature`."*
 - *"Send every alert and every device disconnect to `https://example.com/hooks/connectmq`."*
